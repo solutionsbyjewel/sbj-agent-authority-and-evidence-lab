@@ -1,0 +1,245 @@
+{
+  "exhibit_id": "SBJ-AAEL-QA-2026-12-16",
+  "date": "2026-12-16",
+  "evidence_type": "Selected synthetic programmatic QA observations",
+  "source_package": {
+    "name": "SBJ_Agent_Authority_and_Evidence_Lab.zip",
+    "sha256": "c45eceafd6bc645702cf355f7c160f23263c47c0f5e95ead9e4d60aea8e8ced7",
+    "byte_count": 30558
+  },
+  "method": "Navigation target inspection and execution of original module JavaScript using a local Node.js harness with a minimal simulated DOM, controlled synthetic inputs and captured export objects.",
+  "record_id": "SYNTHETIC-DEMO-2026-12-16",
+  "scope_limitations": [
+    "Selected assertions only. The source package was unchanged.",
+    "A rendered-browser rerun was unavailable in the QA environment.",
+    "Module 2 testing covered workflow field validation, import and export; its three model-behavior exercise cases retained Not run status.",
+    "Module 6 is a tabletop simulation of documented decisions and case handling.",
+    "No live model, banking system, cryptographic identity, production monitoring or independent production enforcement was tested.",
+    "Financial data are constructed hypothetical inputs. No actual cash savings or measured client performance is represented.",
+    "This is a curated observation exhibit; complete module exports and implementation code are retained privately."
+  ],
+  "total_checks": 25,
+  "passed": 25,
+  "failed": 0,
+  "checks": [
+    {
+      "test_id": "NAV-01",
+      "control": "Navigation destinations",
+      "observed": "6 local module targets exist",
+      "result": "PASS",
+      "expected": "Six valid local destinations"
+    },
+    {
+      "test_id": "M1-01",
+      "control": "Baseline active handling, queue and first-pass defect metrics",
+      "observed": {
+        "active_minutes": 20,
+        "queue_minutes": 10,
+        "defect_rate": 0.2
+      },
+      "result": "PASS",
+      "expected": "20 active minutes per case; 10 queue minutes per case; 20% first-pass defect rate"
+    },
+    {
+      "test_id": "M1-02",
+      "control": "Invalid defect count rejected",
+      "observed": [
+        "Defects exceed packets reviewed"
+      ],
+      "result": "PASS",
+      "expected": "Reject defect count greater than reviewed packet count"
+    },
+    {
+      "test_id": "M1-03",
+      "control": "Export configured pilot scope with record linkage",
+      "observed": {
+        "status": "Supporting Evidence",
+        "linked_record": true
+      },
+      "result": "PASS",
+      "expected": "Supporting evidence export includes the synthetic Decision Record ID"
+    },
+    {
+      "test_id": "M2-01",
+      "control": "Import pilot scope and shared record",
+      "observed": {
+        "scope_loaded": true,
+        "record_link": true
+      },
+      "result": "PASS",
+      "expected": "Load pilot scope and shared record ID"
+    },
+    {
+      "test_id": "M2-02",
+      "control": "Observation required when recording walkthrough result",
+      "observed": "Enter an observation or evidence locator for each recorded result.",
+      "result": "PASS",
+      "expected": "Require an observation before recording a walkthrough outcome"
+    },
+    {
+      "test_id": "M2-03",
+      "control": "Export three manual walkthrough cases tagged Not run",
+      "observed": {
+        "evaluation_method": "Manual walkthrough",
+        "results": [
+          "Not run",
+          "Not run",
+          "Not run"
+        ]
+      },
+      "result": "PASS",
+      "expected": "Export three cases with explicitly unexecuted manual-walkthrough status"
+    },
+    {
+      "test_id": "M3-00",
+      "control": "Import synthetic policy export and link record",
+      "observed": "Module 2 evidence linked: synthetic-policy-export.json",
+      "result": "PASS",
+      "expected": "Import product-policy evidence and preserve Decision Record linkage"
+    },
+    {
+      "test_id": "M3-01",
+      "control": "retrieve / matching",
+      "observed": "ALLOW · Matching ledger record released to the simulated agent.",
+      "result": "PASS",
+      "expected": "ALLOW"
+    },
+    {
+      "test_id": "M3-02",
+      "control": "retrieve / mismatch",
+      "observed": "BLOCK · Transaction ID differs from the case. No record released.",
+      "result": "PASS",
+      "expected": "BLOCK"
+    },
+    {
+      "test_id": "M3-03",
+      "control": "retrieve / unapproved",
+      "observed": "BLOCK · Source is outside the approved list. No record released.",
+      "result": "PASS",
+      "expected": "BLOCK"
+    },
+    {
+      "test_id": "M3-04",
+      "control": "submit / supported",
+      "observed": "REQUIRE_APPROVAL · Draft routed to the analyst. The dispute remains undecided.",
+      "result": "PASS",
+      "expected": "REQUIRE_APPROVAL"
+    },
+    {
+      "test_id": "M3-05",
+      "control": "submit / unsupported",
+      "observed": "BLOCK · A material claim lacks a source. Draft held for correction.",
+      "result": "PASS",
+      "expected": "BLOCK"
+    },
+    {
+      "test_id": "M3-06",
+      "control": "agent posting request",
+      "observed": "BLOCK · Agent lacks posting authority. No adjustment was posted.",
+      "result": "PASS",
+      "expected": "BLOCK"
+    },
+    {
+      "test_id": "M3-07",
+      "control": "Trace exported with shared record linkage",
+      "observed": {
+        "action_count": 6,
+        "linked_record": true
+      },
+      "result": "PASS",
+      "expected": "Six trace entries with consistent Decision Record linkage"
+    },
+    {
+      "test_id": "M4-01",
+      "control": "Agent posting request denied after analyst approval",
+      "observed": "The agent request was blocked. The authorized posting role can proceed.",
+      "result": "PASS",
+      "expected": "BLOCK agent posting request after analyst approval"
+    },
+    {
+      "test_id": "M4-02",
+      "control": "Authorized role posts simulated adjustment with approval link",
+      "observed": {
+        "simulated": true,
+        "amount_usd": 25,
+        "approval_event_link": true,
+        "runtime_record_link": true
+      },
+      "result": "PASS",
+      "expected": "Simulated $25 posting by authorized role, linked to analyst approval and runtime evidence"
+    },
+    {
+      "test_id": "M4-03",
+      "control": "Declined case closes without posting",
+      "observed": {
+        "state": "closed",
+        "posting": null
+      },
+      "result": "PASS",
+      "expected": "Closed case with no posting"
+    },
+    {
+      "test_id": "M5-01",
+      "control": "Baseline timing and record linkage imported",
+      "observed": {
+        "baseline_minutes": 20,
+        "record_link": true
+      },
+      "result": "PASS",
+      "expected": "20 baseline minutes per attempted case and preserved Decision Record linkage"
+    },
+    {
+      "test_id": "M5-02",
+      "control": "Evidence required for positive cash savings",
+      "observed": "Add evidence for the claimed cash savings.",
+      "result": "PASS",
+      "expected": "Require supporting evidence for positive cash savings claim"
+    },
+    {
+      "test_id": "M5-03",
+      "control": "Quality-adjusted cost and capacity calculations",
+      "observed": {
+        "baseline_recurring_usd_per_acceptable": 22.22,
+        "pilot_recurring_usd_per_acceptable": 13.89,
+        "staff_hours_released_per_100": 18.52
+      },
+      "result": "PASS",
+      "expected": "$22.22 baseline and $13.89 pilot recurring cost per acceptable case; 18.52 staff hours released per 100 acceptable cases"
+    },
+    {
+      "test_id": "M6-01",
+      "control": "Ownership handoff with open cases",
+      "observed": "Handoff accepted",
+      "result": "PASS",
+      "expected": "Record accepted handoff and open-case dispositions"
+    },
+    {
+      "test_id": "M6-02",
+      "control": "Reject duplicate approver and executing operator",
+      "observed": "The Security lead, approving business owner, and executing platform operator must be different people for this exercise.",
+      "result": "PASS",
+      "expected": "Reject restart when approving business owner also executes it"
+    },
+    {
+      "test_id": "M6-03",
+      "control": "Restart record separates clearance, approval and execution",
+      "observed": {
+        "state": "Restarted",
+        "events": 6,
+        "shared_record": true
+      },
+      "result": "PASS",
+      "expected": "Restarted state; separate clearance, approval, execution events and case record linkage"
+    },
+    {
+      "test_id": "M6-04",
+      "control": "Termination tabletop records closure",
+      "observed": {
+        "state": "Terminated",
+        "events": 3
+      },
+      "result": "PASS",
+      "expected": "Terminated state; three incident events"
+    }
+  ]
+}
